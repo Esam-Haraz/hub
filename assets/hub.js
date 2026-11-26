@@ -1,428 +1,176 @@
-/* ============================================================================
-   SERVICES HUB — INTERACTIVE ENGINE (REVEAL, STAGGER, INDEX SCROLLSPY & FORM)
-   Author: Esam Haraz
-   Path: hub/assets/hub.js
-   ============================================================================ */
-
+/* Services Hub: navigation, section index and existing contact workflow.
+   Visual effects are isolated in hub-effects.js and hub-bg.js. */
 (function () {
   "use strict";
-
-  const CFG = window.SITE_CONFIG || {};
-  const REDUCED_MOTION =
-    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* --------------------------------------------------------------------------
-     1. READING-DIRECTION WIPE REVEAL (H1/H2) & STAGGERED FILL ENTRANCE
-     -------------------------------------------------------------------------- */
-  function setupRevealAndStagger() {
-    const headings = Array.from(document.querySelectorAll(".hub-reveal"));
-    const staggerTargets = Array.from(
-      document.querySelectorAll(
-        ".hub-device-card, .hub-service-row, .hub-fact-card, .hub-visual-card, .hub-channel-row, .hub-form-card"
-      )
-    );
-
-    staggerTargets.forEach((el) => el.classList.add("hub-stagger"));
-    document.documentElement.classList.add("hub-reveal-ready");
-
-    if (REDUCED_MOTION || typeof IntersectionObserver === "undefined") {
-      headings.forEach((h) => h.classList.add("is-revealed"));
-      staggerTargets.forEach((el) => el.classList.add("is-revealed"));
-      return;
-    }
-
-    const headingObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-revealed");
-            headingObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
-    );
-
-    headings.forEach((h) => headingObserver.observe(h));
-
-    const staggerObserver = new IntersectionObserver(
-      (entries) => {
-        let batchIndex = 0;
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const delayMs = Math.min(batchIndex * 70, 280);
-            entry.target.style.setProperty("--stagger-delay", `${delayMs}ms`);
-            entry.target.classList.add("is-revealed");
-            staggerObserver.unobserve(entry.target);
-            batchIndex += 1;
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -20px 0px" }
-    );
-
-    staggerTargets.forEach((el) => staggerObserver.observe(el));
-  }
-
-  /* --------------------------------------------------------------------------
-     2. HEADER GLASS STATE (> 24PX) & MOBILE DRAWER (< 1100PX)
-     -------------------------------------------------------------------------- */
-  function setupHeaderAndDrawer() {
+  const cfg = window.SITE_CONFIG || {};
+  const root = document.documentElement;
+  const ar = () => root.lang.startsWith("ar");
+  function navigation() {
     const header = document.getElementById("hub-header");
-    const menuBtn = document.getElementById("hub-mobile-menu-btn");
-    const drawer = document.getElementById("hub-mobile-drawer");
-
-    function updateHeaderScroll() {
-      if (!header) return;
-      const scrolled = (window.scrollY || document.documentElement.scrollTop || 0) > 24;
-      header.classList.toggle("is-scrolled", scrolled);
-    }
-
-    window.addEventListener("scroll", updateHeaderScroll, { passive: true });
-    updateHeaderScroll();
-
-    if (!menuBtn || !drawer) return;
-
-    function setDrawerOpen(open) {
-      drawer.classList.toggle("is-open", open);
-      menuBtn.setAttribute("aria-expanded", String(open));
-      menuBtn.textContent = open ? "✕" : "☰";
-    }
-
-    menuBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const willOpen = !drawer.classList.contains("is-open");
-      setDrawerOpen(willOpen);
-    });
-
-    drawer.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => setDrawerOpen(false));
-    });
-
-    document.addEventListener("click", (e) => {
-      if (drawer.classList.contains("is-open") && !drawer.contains(e.target) && e.target !== menuBtn) {
-        setDrawerOpen(false);
-      }
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && drawer.classList.contains("is-open")) {
-        setDrawerOpen(false);
-        menuBtn.focus();
-      }
-    });
-  }
-
-  /* --------------------------------------------------------------------------
-     3. PINNED SIDEBAR INDEX (APPEARS AFTER HERO EXITS) & INTERSECTION SCROLLSPY
-     -------------------------------------------------------------------------- */
-  function setupIndexRailAndScrollspy() {
     const hero = document.getElementById("hub-hero");
-    const indexRail = document.getElementById("hub-index-rail");
-    const indexLinks = Array.from(document.querySelectorAll("[data-index-target]"));
-    const sectionIds = ["work", "services", "about", "contact"];
-    const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
-
-    function syncIndexVisibility() {
-      if (!indexRail) return;
-      if (!hero) {
-        indexRail.classList.add("is-visible");
-        return;
-      }
-      const heroRect = hero.getBoundingClientRect();
-      const pastHero = heroRect.bottom <= Math.max(window.innerHeight * 0.22, 120);
-      indexRail.classList.toggle("is-visible", pastHero);
-    }
-
-    window.addEventListener("scroll", syncIndexVisibility, { passive: true });
-    window.addEventListener("resize", syncIndexVisibility, { passive: true });
-    syncIndexVisibility();
-
-    function setActiveSection(activeId) {
-      indexLinks.forEach((link) => {
-        const isCurrent = link.getAttribute("data-index-target") === activeId;
-        if (isCurrent) {
-          link.setAttribute("aria-current", "true");
-        } else {
-          link.removeAttribute("aria-current");
-        }
+    const rail = document.getElementById("hub-index-rail");
+    const button = document.getElementById("hub-mobile-menu-btn");
+    const drawer = document.getElementById("hub-mobile-drawer");
+    const links = [...document.querySelectorAll("[data-index-target]")];
+    const sections = ["work", "services", "about", "contact"].map((id) => document.getElementById(id)).filter(Boolean);
+    let queued = false;
+    function update() {
+      queued = false;
+      header?.classList.toggle("is-scrolled", scrollY > 24);
+      rail?.classList.toggle("is-visible", !hero || hero.getBoundingClientRect().bottom <= innerHeight * 0.25);
+      let active = sections[0]?.id;
+      sections.forEach((section) => {
+        if (section.getBoundingClientRect().top < innerHeight * 0.4) active = section.id;
+      });
+      links.forEach((link) => {
+        if (link.dataset.indexTarget === active) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
       });
     }
-
-    if (sections.length > 0 && typeof IntersectionObserver !== "undefined") {
-      const visibleMap = new Map();
-
-      const spyObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            visibleMap.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
-          });
-
-          let bestId = null;
-          let bestRatio = 0;
-          sectionIds.forEach((id) => {
-            const ratio = visibleMap.get(id) || 0;
-            if (ratio > bestRatio) {
-              bestRatio = ratio;
-              bestId = id;
-            }
-          });
-
-          if (bestId) {
-            setActiveSection(bestId);
-          }
-        },
-        {
-          rootMargin: "-16% 0px -42% 0px",
-          threshold: [0, 0.15, 0.35, 0.6]
-        }
-      );
-
-      sections.forEach((sec) => spyObserver.observe(sec));
+    function schedule() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    update();
+    if (!button || !drawer) return;
+    /* This is a non-modal disclosure: Tab can leave it, which closes it. */
+    drawer.setAttribute("role", "region");
+    function setOpen(open, focusFirst) {
+      drawer.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", String(open));
+      if (open && focusFirst) drawer.querySelector("a")?.focus();
+    }
+    button.addEventListener("click", () => setOpen(button.getAttribute("aria-expanded") !== "true", false));
+    drawer.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setOpen(false, false)));
+    document.addEventListener("click", (event) => {
+      if (!drawer.contains(event.target) && !button.contains(event.target)) setOpen(false, false);
+    });
+    document.addEventListener("focusin", (event) => {
+      if (!drawer.contains(event.target) && !button.contains(event.target)) setOpen(false, false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && drawer.classList.contains("is-open")) {
+        setOpen(false, false);
+        button.focus();
+      } else if (event.key === "ArrowDown" && document.activeElement === button) {
+        event.preventDefault();
+        setOpen(true, true);
+      }
+    });
+    matchMedia("(min-width: 1100px)").addEventListener("change", () => setOpen(false, false));
+  }
+  function hydrateConfig() {
+    const available = document.getElementById("hub-availability-pill");
+    if (available) available.hidden = cfg.AVAILABLE !== true;
+    const email = document.getElementById("hub-channel-email");
+    if (email) {
+      email.href = `mailto:${cfg.EMAIL || cfg.email}`;
+      email.querySelector("[data-channel-value]").textContent = cfg.EMAIL || cfg.email;
+    }
+    const linkedin = document.getElementById("hub-channel-linkedin");
+    const github = document.getElementById("hub-channel-github");
+    if (linkedin) linkedin.href = cfg.LINKEDIN || cfg.linkedinUrl;
+    if (github) github.href = cfg.GITHUB || "https://github.com/Esam-Haraz";
+    const wa = String(cfg.WHATSAPP || "").replace(/\D/g, "");
+    const channels = document.getElementById("hub-channels-list");
+    if (wa.length >= 8 && channels) {
+      const link = document.createElement("a");
+      link.id = "hub-channel-whatsapp";
+      link.className = "hub-channel-row";
+      link.href = `https://wa.me/${wa}`;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.innerHTML = '<span class="hub-channel-text" data-i18n="chWhatsapp">WhatsApp</span><span aria-hidden="true">↗</span>';
+      channels.appendChild(link);
     }
   }
-
-  /* --------------------------------------------------------------------------
-     4. CONFIG HYDRATION (AVAILABLE PILL & OPTIONAL WHATSAPP)
-     -------------------------------------------------------------------------- */
-  function hydrateConfigFeatures() {
-    const availPill = document.getElementById("hub-availability-pill");
-    if (availPill) {
-      availPill.hidden = CFG.AVAILABLE !== true;
-    }
-
-    const email = CFG.EMAIL || CFG.email || "esamv20@gmail.com";
-    const linkedin = CFG.LINKEDIN || CFG.linkedinUrl || "https://www.linkedin.com/in/esam-haraz-459925402";
-    const github = CFG.GITHUB || "https://github.com/Esam-Haraz";
-
-    const emailLink = document.getElementById("hub-channel-email");
-    if (emailLink) {
-      emailLink.href = `mailto:${email}`;
-      const txt = emailLink.querySelector("[data-channel-value]");
-      if (txt) txt.textContent = email;
-    }
-
-    const liLink = document.getElementById("hub-channel-linkedin");
-    if (liLink) liLink.href = linkedin;
-
-    const ghLink = document.getElementById("hub-channel-github");
-    if (ghLink) ghLink.href = github;
-
-    // Render optional WhatsApp channel ONLY if CFG.WHATSAPP is non-empty
-    const cleanWa = String(CFG.WHATSAPP || "").replace(/[^0-9]/g, "");
-    const channelsList = document.getElementById("hub-channels-list");
-    if (cleanWa.length >= 8 && channelsList && !document.getElementById("hub-channel-whatsapp")) {
-      const waAnchor = document.createElement("a");
-      waAnchor.id = "hub-channel-whatsapp";
-      waAnchor.href = `https://wa.me/${cleanWa}`;
-      waAnchor.target = "_blank";
-      waAnchor.rel = "noopener noreferrer";
-      waAnchor.className = "hub-channel-row hub-stagger is-revealed";
-      waAnchor.innerHTML = `
-        <span class="hub-channel-left">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-          </svg>
-          <span class="hub-channel-text" data-i18n="chWhatsapp">WhatsApp</span>
-        </span>
-        <span class="ds-mono" aria-hidden="true">↗</span>
-      `;
-      channelsList.appendChild(waAnchor);
-    }
-  }
-
-  /* --------------------------------------------------------------------------
-     5. INTERACTIVE CONTACT FORM (CHIPS, SERVICE PRE-SELECT, MAILTO, COPY & POST)
-     -------------------------------------------------------------------------- */
-  function setupContactForm() {
+  function contact() {
     const form = document.getElementById("hub-contact-form");
     if (!form) return;
-
-    const scopeChips = Array.from(form.querySelectorAll(".hub-scope-chip"));
-    const copyBtn = document.getElementById("hub-copy-msg-btn");
-    const statusBox = document.getElementById("hub-form-status");
+    const chips = [...form.querySelectorAll("[data-scope]")];
+    const submit = form.querySelector('[type="submit"]');
+    const status = document.getElementById("hub-form-status");
     const statusText = document.getElementById("hub-form-status-text");
-
-    function getLang() {
-      return (document.documentElement.lang || "en").toLowerCase().startsWith("ar") ? "ar" : "en";
+    let pending = false;
+    function message(en, arabic, state = "success") {
+      statusText.textContent = ar() ? arabic : en;
+      status.dataset.state = state;
+      status.classList.add("is-visible");
     }
-
-    function toggleChip(chipBtn, forceState) {
-      const current = chipBtn.getAttribute("aria-pressed") === "true";
-      const next = typeof forceState === "boolean" ? forceState : !current;
-      chipBtn.setAttribute("aria-pressed", String(next));
+    function busy(value) {
+      pending = value;
+      submit.disabled = value;
+      form.setAttribute("aria-busy", String(value));
     }
-
-    scopeChips.forEach((chip) => {
-      chip.addEventListener("click", () => toggleChip(chip));
+    chips.forEach((chip) => chip.addEventListener("click", () => {
+      chip.setAttribute("aria-pressed", String(chip.getAttribute("aria-pressed") !== "true"));
+    }));
+    document.querySelectorAll("[data-select-scope]").forEach((link) => link.addEventListener("click", () => {
+      chips.find((chip) => chip.dataset.scope === link.dataset.selectScope)?.setAttribute("aria-pressed", "true");
+    }));
+    function compose() {
+      const name = document.getElementById("hub-field-name").value.trim();
+      const email = document.getElementById("hub-field-email").value.trim();
+      const description = document.getElementById("hub-field-desc").value.trim();
+      const scopes = chips.filter((chip) => chip.getAttribute("aria-pressed") === "true").map((chip) => chip.querySelector("[data-chip-label]").textContent.trim());
+      const scope = scopes.join(" + ") || (ar() ? "استفسار عام" : "General inquiry");
+      const subject = ar() ? `طلب مشروع جديد (${scope}) - ${name || "زائر الموقع"}` : `New Project Inquiry (${scope}) - ${name || "Website Visitor"}`;
+      const body = ar()
+        ? `الاسم: ${name || "-"}\nالبريد الإلكتروني: ${email || "-"}\nنوع المشروع: ${scope}\n\nتفاصيل المشروع:\n${description || "-"}`
+        : `Name: ${name || "-"}\nEmail: ${email || "-"}\nProject Type: ${scope}\n\nProject Description:\n${description || "-"}`;
+      return { name, email, description, scopes, subject, body };
+    }
+    document.getElementById("hub-copy-msg-btn")?.addEventListener("click", async () => {
+      const data = compose();
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(`${data.subject}\n\n${data.body}`);
+        message("Message text copied to clipboard.", "تم نسخ نص الرسالة إلى الحافظة.");
+      } catch (_) {
+        message("Clipboard unavailable. Select your text or use the email link.", "تعذر النسخ. حدد النص لنسخه أو استخدم رابط البريد الإلكتروني.", "error");
+      }
     });
-
-    // Pre-select chip when clicking Service 03 ("Custom tools on request")
-    document.querySelectorAll("[data-select-scope]").forEach((trigger) => {
-      trigger.addEventListener("click", () => {
-        const targetScope = trigger.getAttribute("data-select-scope");
-        scopeChips.forEach((chip) => {
-          const match = chip.getAttribute("data-scope") === targetScope;
-          if (match) toggleChip(chip, true);
-        });
-      });
-    });
-
-    function buildFormattedMessage() {
-      const isAr = getLang() === "ar";
-      const nameVal = (document.getElementById("hub-field-name")?.value || "").trim();
-      const emailVal = (document.getElementById("hub-field-email")?.value || "").trim();
-      const descVal = (document.getElementById("hub-field-desc")?.value || "").trim();
-
-      const selectedLabels = scopeChips
-        .filter((c) => c.getAttribute("aria-pressed") === "true")
-        .map((c) => (c.querySelector("[data-chip-label]")?.textContent || c.textContent).trim());
-
-      const scopeSummary =
-        selectedLabels.length > 0
-          ? selectedLabels.join(" + ")
-          : isAr
-          ? "استفسار عام"
-          : "General inquiry";
-
-      const subject = isAr
-        ? `طلب مشروع جديد (${scopeSummary}) — ${nameVal || "زائر"}`
-        : `New Project Inquiry (${scopeSummary}) — ${nameVal || "Website Visitor"}`;
-
-      const bodyLines = isAr
-        ? [
-            `الاسم: ${nameVal || "-"}`,
-            `البريد الإلكتروني: ${emailVal || "-"}`,
-            `نوع المشروع: ${scopeSummary}`,
-            "",
-            "تفاصيل المشروع:",
-            descVal || "-"
-          ]
-        : [
-            `Name: ${nameVal || "-"}`,
-            `Email: ${emailVal || "-"}`,
-            `Project Type: ${scopeSummary}`,
-            "",
-            "Project Description:",
-            descVal || "-"
-          ];
-
-      return {
-        subject,
-        body: bodyLines.join("\n"),
-        nameVal,
-        emailVal,
-        descVal,
-        selectedLabels
-      };
-    }
-
-    function showStatus(msg) {
-      if (!statusBox || !statusText) return;
-      statusText.textContent = msg;
-      statusBox.classList.add("is-visible");
-    }
-
-    if (copyBtn) {
-      copyBtn.addEventListener("click", async () => {
-        const isAr = getLang() === "ar";
-        const msg = buildFormattedMessage();
-        const fullText = `${msg.subject}\n\n${msg.body}`;
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(fullText);
-          }
-          showStatus(
-            isAr
-              ? "تم نسخ نص الرسالة إلى الحافظة بنجاح."
-              : "Message text copied to clipboard."
-          );
-        } catch (_) {
-          showStatus(
-            isAr
-              ? "تعذر النسخ التلقائي — يمكنك إرسال الرسالة مباشرة عبر البريد."
-              : "Clipboard unavailable — you can open your email client directly."
-          );
-        }
-      });
-    }
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const isAr = getLang() === "ar";
-
-      // Spam check via hidden honeypot field
-      const honeypot = form.querySelector('input[name="website_url"]');
-      if (honeypot && honeypot.value.trim() !== "") {
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (pending || form.querySelector('[name="website_url"]').value.trim()) return;
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const data = compose();
+      /* Reject whitespace-only values without changing the submitted data shape. */
+      if (!data.name || !data.description) {
+        message("Enter your name and a project description.", "اكتب اسمك ووصف المشروع.", "error");
+        (!data.name ? document.getElementById("hub-field-name") : document.getElementById("hub-field-desc")).focus();
         return;
       }
-
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
-
-      const msg = buildFormattedMessage();
-      const endpoint = (CFG.FORM_ENDPOINT || "").trim();
-
+      const endpoint = String(cfg.FORM_ENDPOINT || "").trim();
       if (endpoint) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 15000);
+        busy(true);
+        message("Sending your message…", "جارٍ إرسال رسالتك…", "loading");
         try {
-          const resp = await fetch(endpoint, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json"
-            },
-            body: JSON.stringify({
-              name: msg.nameVal,
-              email: msg.emailVal,
-              scopes: msg.selectedLabels,
-              message: msg.descVal
-            })
+          const response = await fetch(endpoint, {
+            method: "POST", signal: controller.signal,
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ name: data.name, email: data.email, scopes: data.scopes, message: data.description })
           });
-
-          if (!resp.ok) throw new Error("Submit failed");
+          if (!response.ok) throw new Error("Submission failed");
           form.reset();
-          scopeChips.forEach((c) => toggleChip(c, false));
-          showStatus(
-            isAr
-              ? "تم إرسال رسالتك بنجاح."
-              : "Your message has been sent."
-          );
+          chips.forEach((chip) => chip.setAttribute("aria-pressed", "false"));
+          message("Your message has been sent.", "تم إرسال رسالتك بنجاح.");
           return;
         } catch (_) {
-          // Fall through to mailto fallback if endpoint request fails
+          message("The online form could not confirm delivery. Your email app will open with a copy.", "تعذر تأكيد إرسال النموذج. سيفتح تطبيق البريد بنسخة من الرسالة.", "error");
+        } finally {
+          clearTimeout(timer);
+          busy(false);
         }
       }
-
-      const recipient = CFG.EMAIL || CFG.email || "esamv20@gmail.com";
-      const mailtoUrl = `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(
-        msg.subject
-      )}&body=${encodeURIComponent(msg.body)}`;
-
-      showStatus(
-        isAr
-          ? "تم تجهيز الرسالة وفتح تطبيق البريد الإلكتروني."
-          : "Message prepared and opening your email client."
-      );
-      window.location.href = mailtoUrl;
+      const recipient = cfg.EMAIL || cfg.email;
+      const url = `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(data.body)}`;
+      if (!endpoint) message("Opening your email app with the prepared message.", "جارٍ فتح تطبيق البريد بالرسالة المجهزة.");
+      window.location.href = url;
     });
   }
-
-  /* --------------------------------------------------------------------------
-     6. BOOTSTRAP
-     -------------------------------------------------------------------------- */
-  function initHub() {
-    setupRevealAndStagger();
-    setupHeaderAndDrawer();
-    setupIndexRailAndScrollspy();
-    hydrateConfigFeatures();
-    setupContactForm();
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initHub);
-  } else {
-    initHub();
-  }
+  navigation();
+  hydrateConfig();
+  contact();
 })();

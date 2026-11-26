@@ -49,14 +49,21 @@ window.PAGE_I18N = {
 
     /* Group A: Windows Tools */
     workGroupWinTitle: "Windows tools",
-    workGroupWinNote: "Standalone executable utility",
-    proj1Tab: "AutoDeploy v1.2.0",
+    workGroupWinNote: "Standalone Windows applications",
+    proj1Tab: "AutoDeploy v1.1",
     proj1Cat: "Windows utility · Python · PyQt6",
     proj1Title: "AutoDeploy — Post-Format Windows Setup Automation",
     proj1Desc:
       "Automates post-format Windows setup with silent installations, post-install file/script steps, and a portable self-updating executable.",
-    proj1ImgAlt: "AutoDeploy v1.2.0 desktop interface showing silent setup queue and post-install steps",
+    proj1ImgAlt: "AutoDeploy desktop interface showing silent setup queue and post-install steps",
     proj1Link: "Open project →",
+
+    unattendCat: "Windows 10 / 11 · Answer files · Ventoy",
+    unattendTitle: "UnattendBuilder — Configure Windows Setup Before You Install",
+    unattendDesc:
+      "Create and validate autounattend.xml through 16 configuration sections, then apply it directly to a Ventoy USB. Includes English/Arabic interfaces, XML preview, and saved profiles; disk selection and partitioning stay manual during Windows Setup.",
+    unattendImgAlt: "UnattendBuilder interface for configuring Windows 10/11 answer files",
+    unattendLink: "Read the project on GitHub →",
 
     /* Group B: Data Analysis */
     workGroupDataTitle: "Data analysis",
@@ -93,7 +100,7 @@ window.PAGE_I18N = {
     srv1Title: "Windows tools & automation",
     srv1Desc:
       "Standalone desktop utilities packaged as single-file Windows executables with zero user setup, batch/registry handling, and bilingual interfaces.",
-    srv1LinkAria: "Explore AutoDeploy Windows tool",
+    srv1LinkAria: "Explore Desktop Tools",
 
     srv2Title: "Data analysis & dashboards",
     srv2Desc:
@@ -112,8 +119,8 @@ window.PAGE_I18N = {
     aboutPara2:
       "I am at the beginning of my journey and state that openly—every project I publish is documented from start to finish, including data cleaning notes, queries, and reproducible steps.",
 
-    fact1Val: "1",
-    fact1Lbl: "Desktop tool shipped",
+    fact1Val: "2",
+    fact1Lbl: "Desktop tools",
     fact2Val: "3",
     fact2Lbl: "Data case studies",
     fact3Val: "EN / AR",
@@ -181,14 +188,21 @@ window.PAGE_I18N = {
 
     /* Group A: Windows Tools */
     workGroupWinTitle: "أدوات ويندوز (Windows tools)",
-    workGroupWinNote: "أداة تنفيذية مستقلة",
-    proj1Tab: "AutoDeploy v1.2.0",
+    workGroupWinNote: "برامج مستقلة لنظام ويندوز",
+    proj1Tab: "AutoDeploy v1.1",
     proj1Cat: "أداة ويندوز · Python · PyQt6",
     proj1Title: "AutoDeploy — أتمتة إعداد الويندوز بعد الفورمات",
     proj1Desc:
       "يؤتمت تثبيت البرامج بعد فورمات الويندوز عبر التثبيت الصامت، وخطوات ما بعد التثبيت، وملف تنفيذي محمول يدعم التحديث الذاتي.",
-    proj1ImgAlt: "واجهة برنامج AutoDeploy v1.2.0 تعرض طابور التثبيت الصامت وخطوات ما بعد التثبيت",
+    proj1ImgAlt: "واجهة برنامج AutoDeploy تعرض طابور التثبيت الصامت وخطوات ما بعد التثبيت",
     proj1Link: "فتح المشروع ←",
+
+    unattendCat: "ويندوز 10 / 11 · ملفات التثبيت التلقائي · Ventoy",
+    unattendTitle: "UnattendBuilder — جهّز إعدادات الويندوز قبل التثبيت",
+    unattendDesc:
+      "إنشاء وفحص ملف autounattend.xml من خلال 16 قسماً للإعدادات، وتطبيقه مباشرة على فلاشة Ventoy. يدعم العربية والإنجليزية ومعاينة XML وحفظ الإعدادات، مع إبقاء اختيار القرص وتقسيمه يدوياً أثناء تثبيت الويندوز.",
+    unattendImgAlt: "واجهة UnattendBuilder لضبط ملفات التثبيت التلقائي لويندوز 10 و11",
+    unattendLink: "اقرأ عن المشروع على GitHub ←",
 
     /* Group B: Data Analysis */
     workGroupDataTitle: "تحليل البيانات (Data analysis)",
@@ -225,7 +239,7 @@ window.PAGE_I18N = {
     srv1Title: "أدوات ويندوز والأتمتة",
     srv1Desc:
       "برامج سطح مكتب مستقلة مغلفة في ملف تنفيذي واحد (.exe) يعمل بدون إعداد مسبق، مع إدارة الملفات والريجستري ودعم اللغتين.",
-    srv1LinkAria: "استكشاف أداة AutoDeploy لويندوز",
+    srv1LinkAria: "استكشاف أدوات ويندوز",
 
     srv2Title: "تحليل البيانات ولوحات المعلومات",
     srv2Desc:
@@ -244,8 +258,8 @@ window.PAGE_I18N = {
     aboutPara2:
       "أنا في بداية مشواري وأكتب ذلك بصراحة؛ كل مشروع أنشره موثق من الألف للياء، شاملاً خطوات تنظيف البيانات والاستعلامات وطريقة إعادة التشغيل.",
 
-    fact1Val: "1",
-    fact1Lbl: "أداة سطح مكتب منشورة",
+    fact1Val: "2",
+    fact1Lbl: "أدوات سطح مكتب",
     fact2Val: "3",
     fact2Lbl: "دراسات حالة في تحليل البيانات",
     fact3Val: "عربي / EN",
