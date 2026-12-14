@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark" data-site="hub">
+<html lang="en" dir="ltr" data-theme="light" data-site="hub">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,14 +33,14 @@
       try {
         var theme = localStorage.getItem("esam_ds_theme_v1");
         if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
-        else localStorage.setItem("esam_ds_theme_v1", "dark");
+        
       } catch (_) {}
     })();
   </script>
   <title>Esam Haraz - Windows Desktop Tools &amp; Data Analysis</title>
   <meta name="description" content="Services Hub of Esam Haraz in Egypt. Building standalone Windows desktop utilities in Python and PyQt6, and data analysis dashboards in SQL, Excel, and Power BI.">
   <meta name="author" content="Esam Haraz">
-  <meta name="theme-color" content="#060e17">
+  <meta name="theme-color" content="#faf9f5">
   <link rel="canonical" href="https://esam-haraz.github.io/hub/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
@@ -48,14 +48,17 @@
   <meta property="og:title" content="Esam Haraz - Windows Desktop Tools &amp; Data Analysis">
   <meta property="og:description" content="Standalone Windows utilities and documented data analysis case studies in SQL, Excel, and Power BI.">
   <meta property="og:url" content="https://esam-haraz.github.io/hub/">
-  <meta property="og:image" content="https://esam-haraz.github.io/hub/assets/og-cover.png?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://esam-haraz.github.io/hub/assets/og-cover.png?v=ca05752dbb">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image:alt" content="Esam Haraz — Windows tools and data analysis">
+  <meta name="twitter:image" content="https://esam-haraz.github.io/hub/assets/og-cover.png?v=ca05752dbb">
+  <meta name="twitter:image:alt" content="Esam Haraz — Windows tools and data analysis">
   <meta name="twitter:title" content="Esam Haraz - Windows Desktop Tools &amp; Data Analysis">
   <meta name="twitter:description" content="Standalone Windows utilities and documented data analysis case studies.">
-  <meta name="twitter:image" content="https://esam-haraz.github.io/hub/assets/og-cover.png?v=2">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23060e17'/%3E%3Cpath d='M18 20h26M18 32h18M18 44h26' stroke='%2364e5ec' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -64,9 +67,13 @@
   <link rel="stylesheet" href="./assets/site-nav.css">
   <script src="./assets/hub-i18n.js" defer></script>
   <script src="./assets/ds.js" defer></script>
-  <script src="./assets/hub-bg.js" defer></script>
+  
   <script src="./assets/hub.js" defer></script>
-  <script src="./assets/hub-effects.js" defer></script>
+  
+<link rel="stylesheet" href="./assets/edition.css">
+<script defer src="./assets/edition.js"></script>
+<script defer src="./assets/releases.js"></script>
+<script defer src="./assets/hub-bg.js"></script>
 </head>
 <body>
   <a href="#main-content" class="ds-skip-link" data-i18n="skipToMain">Skip to main content</a>
@@ -82,7 +89,7 @@
   </div>
   <header class="hub-header" id="hub-header">
     <a href="#hub-hero" class="hub-brand">
-      <span class="hub-monogram" aria-hidden="true">EH</span>
+      <span class="hub-monogram" aria-hidden="true"><svg viewBox="0 0 48 48" width="100%" height="100%" aria-hidden="true"><path d="M7 22 24 13 41 22 24 31Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="m8 29 16 9 16-9" fill="none" stroke="currentColor" stroke-width="3"/></svg></span>
       <span data-i18n="brandName">Esam Haraz</span>
     </a>
     <nav class="ds-mini-graph" id="ds-mini-graph" aria-label="Sites network navigation">
@@ -121,32 +128,14 @@
   </div>
   <div class="ds-top-progress" aria-hidden="true"><div class="ds-top-progress-fill"></div></div>
 
-  <section class="hub-hero" id="hub-hero" aria-labelledby="hub-hero-title">
-    <div class="hub-hero-inner">
-      <div class="hub-hero-copy">
-        <h1 class="hub-hero-title" id="hub-hero-title" data-i18n="heroTitle">Windows Desktop Tools &amp; Data Analysis</h1>
-        <p class="hub-hero-lead" data-i18n="heroLead">I build standalone Windows utilities in Python and PyQt6, and clean, query, and visualize datasets using SQL, Excel, and Power BI.</p>
-        <div class="hub-hero-actions">
-          <a href="#contact" class="hub-pill-cta" data-i18n="heroCtaPrimary">Start a project</a>
-          <a href="#work" class="hub-text-link" data-i18n="heroCtaSecondary">See the work ↓</a>
-        </div>
-        <div class="hub-hero-tracks">
-          <a href="https://esam-haraz.github.io/Desktop-Tools/"><span data-i18n="srv1Title">Windows tools &amp; automation</span><span aria-hidden="true">↗</span></a>
-          <a href="https://esam-haraz.github.io/Data-Analysis/"><span data-i18n="srv2Title">Data analysis &amp; dashboards</span><span aria-hidden="true">↗</span></a>
-          <a href="#contact" data-select-scope="custom-tool"><span data-i18n="srv3Title">Custom tools on request</span><span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </div>
-    <div class="hub-hero-footer">
-      <div class="ds-chips-row">
-        <span data-i18n="heroLocation">Egypt · EN / AR</span>
-        <span class="hub-availability-pill" id="hub-availability-pill" hidden><span class="hub-availability-dot" aria-hidden="true"></span><span data-i18n="heroAvailable">Available for projects</span></span>
-      </div>
-      <a href="#work" class="hub-scroll-cue" data-i18n="heroScroll">Scroll</a>
-    </div>
-  </section>
-
-  <main id="main-content" class="hub-shell">
+  <section class="front studio" id="hub-hero">
+<div><div class="stamp"><i></i><span class="eng">Independent developer & data analyst</span><span class="ara" lang="ar">مطوّر مستقل ومحلل بيانات</span></div>
+<h1><span class="eng">Windows tools<br> &amp; <em>data analysis.</em></span><span class="ara" lang="ar">أدوات ويندوز<br> و<em>تحليل البيانات.</em></span></h1>
+<p><span class="eng">I’m Esam Haraz. I build Windows apps that automate repetitive tasks and dashboards that help teams understand their data.</span><span class="ara" lang="ar">أنا عصام حراز. بطوّر برامج ويندوز لأتمتة المهام المتكررة، وبصمّم لوحات تفاعلية تساعد فرق العمل على فهم بياناتها.</span></p>
+<div class="links"><a class="go" href="#contact"><span class="eng">Start a project</span><span class="ara" lang="ar">ابدأ مشروعك</span> ↗</a><a href="#work"><span class="eng">View my work</span><span class="ara" lang="ar">شاهد أعمالي</span> ↓</a></div></div>
+<img width="560" height="500" src="./assets/stack.svg" alt=""></section>
+<nav class="route front"><a href="../Desktop-Tools/index.html"><small>01</small><span class="eng">Desktop tools</span><span class="ara" lang="ar">أدوات ويندوز</span> <b>↗</b></a><a href="../Data-Analysis/index.html"><small>02</small><span class="eng">Data analysis</span><span class="ara" lang="ar">تحليل البيانات</span> <b>↗</b></a><a href="../portfolio/index.html"><small>03</small><span class="eng">Portfolio</span><span class="ara" lang="ar">الملف المهني</span> <b>↗</b></a></nav>
+<main id="main-content" class="hub-shell">
     <div class="hub-index-spacer" aria-hidden="true"></div>
     <aside class="hub-index-rail" id="hub-index-rail" aria-label="Section index">
       <span class="hub-index-heading" data-i18n="indexHeading">Index</span>
@@ -165,9 +154,9 @@
           <div class="hub-work-group-head"><h3 class="hub-work-group-title" data-i18n="workGroupWinTitle">Windows tools</h3><span class="ds-mono" style="color:var(--ink-muted)" data-i18n="workGroupWinNote">Standalone Windows applications</span></div>
           <div class="hub-work-grid hub-work-grid--tools">
             <article class="hub-device-card">
-              <a href="https://esam-haraz.github.io/Desktop-Tools/assets/projects/autodeploy/" class="hub-device-shell" aria-label="AutoDeploy v1.1">
-                <span class="hub-device-tab"><span class="hub-device-tab-dot" aria-hidden="true"></span><span data-i18n="proj1Tab">AutoDeploy v1.1</span></span>
-                <div class="hub-device-frame"><div class="hub-device-screen"><img src="./assets/work/autodeploy.webp" data-asset-name="autodeploy.webp" data-i18n-alt="proj1ImgAlt" alt="AutoDeploy desktop interface" width="1280" height="800" loading="lazy" decoding="async"></div></div>
+              <a href="https://esam-haraz.github.io/Desktop-Tools/assets/projects/autodeploy/" class="hub-device-shell" aria-label="AutoDeploy">
+                <span class="hub-device-tab"><span class="hub-device-tab-dot" aria-hidden="true"></span><span dir="ltr">AutoDeploy <bdi data-release="AutoDeploy" dir="ltr">v1.2</bdi></span></span>
+                <div class="hub-device-frame"><div class="hub-device-screen"><img src="./assets/work/autodeploy.jpg" data-asset-name="autodeploy.jpg" data-i18n-alt="proj1ImgAlt" alt="AutoDeploy desktop interface" loading="lazy" decoding="async" width="1162" height="812"></div></div>
               </a>
               <div class="hub-device-meta">
                 <span class="hub-device-cat" data-i18n="proj1Cat">Windows utility · Python · PyQt6</span>
@@ -177,15 +166,15 @@
               </div>
             </article>
             <article class="hub-device-card" id="unattendbuilder">
-              <a href="https://github.com/Esam-Haraz/UnattendBuilder" class="hub-device-shell" aria-label="UnattendBuilder">
-                <span class="hub-device-tab"><span class="hub-device-tab-dot" aria-hidden="true"></span><span>UnattendBuilder</span></span>
-                <div class="hub-device-frame"><div class="hub-device-screen"><img src="./assets/work/unattendbuilder.webp" data-asset-name="unattendbuilder.webp" data-i18n-alt="unattendImgAlt" alt="UnattendBuilder Windows setup configuration interface" loading="lazy" decoding="async"></div></div>
+              <a href="../Desktop-Tools/assets/projects/unattendbuilder/" class="hub-device-shell" aria-label="UnattendBuilder">
+                <span class="hub-device-tab"><span class="hub-device-tab-dot" aria-hidden="true"></span><span dir="ltr">UnattendBuilder <bdi data-release="UnattendBuilder" dir="ltr">v1.2</bdi></span></span>
+                <div class="hub-device-frame"><div class="hub-device-screen"><img src="./assets/work/unattendbuilder.jpg" data-asset-name="unattendbuilder.jpg" data-i18n-alt="unattendImgAlt" alt="UnattendBuilder Windows setup configuration interface" loading="lazy" decoding="async" width="1122" height="792"></div></div>
               </a>
               <div class="hub-device-meta">
                 <span class="hub-device-cat" data-i18n="unattendCat">Windows 10 / 11 · Answer files · Ventoy</span>
                 <h4 class="hub-device-title" data-i18n="unattendTitle">UnattendBuilder — Configure Windows Setup Before You Install</h4>
                 <p class="hub-device-desc" data-i18n="unattendDesc">Create and validate autounattend.xml through 16 configuration sections, then apply it directly to a Ventoy USB. Includes English/Arabic interfaces, XML preview, and saved profiles; disk selection and partitioning stay manual during Windows Setup.</p>
-                <a href="https://github.com/Esam-Haraz/UnattendBuilder" class="hub-case-link" data-i18n="unattendLink">Read the project on GitHub →</a>
+                <a href="../Desktop-Tools/assets/projects/unattendbuilder/" class="hub-case-link" data-i18n="unattendLink">Open project →</a>
               </div>
             </article>
           </div>
