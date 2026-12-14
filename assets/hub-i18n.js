@@ -50,20 +50,17 @@ window.PAGE_I18N = {
     /* Group A: Windows Tools */
     workGroupWinTitle: "Windows tools",
     workGroupWinNote: "Standalone Windows applications",
-    proj1Tab: "AutoDeploy v1.1",
     proj1Cat: "Windows utility · Python · PyQt6",
     proj1Title: "AutoDeploy — Post-Format Windows Setup Automation",
-    proj1Desc:
-      "Automates post-format Windows setup with silent installations, post-install file/script steps, and a portable self-updating executable.",
+    proj1Desc: "Drag installers into order, run silent or custom setups, and copy files after installation while keeping the originals.",
     proj1ImgAlt: "AutoDeploy desktop interface showing silent setup queue and post-install steps",
     proj1Link: "Open project →",
 
     unattendCat: "Windows 10 / 11 · Answer files · Ventoy",
     unattendTitle: "UnattendBuilder — Configure Windows Setup Before You Install",
-    unattendDesc:
-      "Create and validate autounattend.xml through 16 configuration sections, then apply it directly to a Ventoy USB. Includes English/Arabic interfaces, XML preview, and saved profiles; disk selection and partitioning stay manual during Windows Setup.",
+    unattendDesc: "Configure Windows 10 or 11 in 16 sections. Save your profile, preview the XML and export it for Windows Setup or Ventoy.",
     unattendImgAlt: "UnattendBuilder interface for configuring Windows 10/11 answer files",
-    unattendLink: "Read the project on GitHub →",
+    unattendLink: "Open project →",
 
     /* Group B: Data Analysis */
     workGroupDataTitle: "Data analysis",
@@ -189,20 +186,17 @@ window.PAGE_I18N = {
     /* Group A: Windows Tools */
     workGroupWinTitle: "أدوات ويندوز (Windows tools)",
     workGroupWinNote: "برامج مستقلة لنظام ويندوز",
-    proj1Tab: "AutoDeploy v1.1",
     proj1Cat: "أداة ويندوز · Python · PyQt6",
     proj1Title: "AutoDeploy — أتمتة إعداد الويندوز بعد الفورمات",
-    proj1Desc:
-      "يؤتمت تثبيت البرامج بعد فورمات الويندوز عبر التثبيت الصامت، وخطوات ما بعد التثبيت، وملف تنفيذي محمول يدعم التحديث الذاتي.",
+    proj1Desc: "رتّب برامج التثبيت بالسحب، واختر التثبيت الصامت أو المخصص، وانسخ الملفات بعد التثبيت مع الاحتفاظ بالأصل.",
     proj1ImgAlt: "واجهة برنامج AutoDeploy تعرض طابور التثبيت الصامت وخطوات ما بعد التثبيت",
     proj1Link: "فتح المشروع ←",
 
     unattendCat: "ويندوز 10 / 11 · ملفات التثبيت التلقائي · Ventoy",
     unattendTitle: "UnattendBuilder — جهّز إعدادات الويندوز قبل التثبيت",
-    unattendDesc:
-      "إنشاء وفحص ملف autounattend.xml من خلال 16 قسماً للإعدادات، وتطبيقه مباشرة على فلاشة Ventoy. يدعم العربية والإنجليزية ومعاينة XML وحفظ الإعدادات، مع إبقاء اختيار القرص وتقسيمه يدوياً أثناء تثبيت الويندوز.",
+    unattendDesc: "اضبط ويندوز 10 أو 11 من خلال 16 قسمًا. احفظ إعداداتك وعاين ملف XML وصدّره لتثبيت ويندوز أو لاستخدامه مع Ventoy.",
     unattendImgAlt: "واجهة UnattendBuilder لضبط ملفات التثبيت التلقائي لويندوز 10 و11",
-    unattendLink: "اقرأ عن المشروع على GitHub ←",
+    unattendLink: "افتح المشروع ←",
 
     /* Group B: Data Analysis */
     workGroupDataTitle: "تحليل البيانات (Data analysis)",

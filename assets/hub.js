@@ -13,7 +13,7 @@
     const drawer = document.getElementById("hub-mobile-drawer");
     const links = [...document.querySelectorAll("[data-index-target]")];
     const sections = ["work", "services", "about", "contact"].map((id) => document.getElementById(id)).filter(Boolean);
-    let queued = false;
+    let queued = false, lastActive;
     function update() {
       queued = false;
       header?.classList.toggle("is-scrolled", scrollY > 24);
@@ -22,6 +22,8 @@
       sections.forEach((section) => {
         if (section.getBoundingClientRect().top < innerHeight * 0.4) active = section.id;
       });
+      if (active === lastActive) return;
+      lastActive = active;
       links.forEach((link) => {
         if (link.dataset.indexTarget === active) link.setAttribute("aria-current", "true");
         else link.removeAttribute("aria-current");
